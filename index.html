@@ -35,6 +35,8 @@
 <div id="app"></div>
 <div id="layer"></div>
 <footer class="site-credit">
+  <button type="button" class="credit-link" data-act="release-notes">更新公告</button>
+  <span class="credit-sep">|</span>
   <button type="button" class="credit-link" data-act="about">关于 · 免责声明</button>
   <span class="credit-sep">|</span><span>Design by Benson Qiu</span>
 </footer>
@@ -43,6 +45,7 @@
 <script src="/gate.js"></script>
 <script src="/local-backend.js"></script>
 <script src="/i18n.js"></script>
+<script src="/backup.js"></script>
 <script src="/picker.js"></script>
 <script src="/app.js"></script>
 <script>
@@ -73,14 +76,15 @@
       : "在浏览器菜单里选「添加到主屏幕 / 安装应用」，之后就能像 App 一样离线使用。";
     var box = document.createElement("div");
     box.setAttribute("data-install-tip", "1");
-    box.style.cssText = "position:fixed;left:12px;right:12px;bottom:14px;z-index:90;background:#111;color:#fff;border-radius:12px;padding:13px 14px;font:13.5px/1.5 -apple-system,system-ui,'PingFang SC',sans-serif;display:flex;gap:10px;align-items:flex-start";
+    box.style.cssText = "flex:none;width:min(520px,calc(100% - 24px));margin:12px auto;background:#111;color:#fff;border-radius:12px;padding:13px 14px;font:13.5px/1.5 -apple-system,system-ui,'PingFang SC',sans-serif;display:flex;gap:10px;align-items:flex-start";
     box.innerHTML = '<div style="flex:1">' + msg + "</div>" +
       '<button type="button" style="flex:none;background:transparent;border:0;color:#9a9aa0;font-size:18px;line-height:1;padding:0 2px">×</button>';
     box.querySelector("button").addEventListener("click", function () {
       try { localStorage.setItem("cupping.installed.tip", "1"); } catch (e) {}
       box.remove();
     });
-    document.documentElement.appendChild(box);
+    document.querySelector(".site-credit").before(box);
+    window.I18N.ready.then(function () { window.I18N.apply(box); });
   } catch (e) {}
 })();
 </script>
