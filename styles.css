@@ -835,9 +835,27 @@ input, textarea, select { font: inherit; color: inherit; }
 .ex-item .ex-t em { font-style: normal; font-size: 11.5px; color: var(--ink-3); }
 .ex-item .ex-ck { flex: none; width: 16px; height: 16px; opacity: 0; fill: none; stroke: currentColor;
   stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; color: var(--ink); }
-.ex-item.on { background: var(--accent-soft); border-color: var(--line-2); }
+.ex-item.on { background:#e5f4ed; border-color:#70ac9c; color:#164e45; }
 .ex-item.on .ex-t b { font-weight: 600; }
-.ex-item.on .ex-ck { opacity: 1; }
+.ex-item.on .ex-ck { opacity: 1; color:#176457; width:21px; height:21px; }
+.ex-item, .report-link, .report-mask button { touch-action:manipulation; min-height:46px; flex-shrink:0; }
+.ex-pick { overscroll-behavior:contain; }
+.report-choices {overflow:auto;overscroll-behavior:contain;padding:8px 14px 18px;}
+.report-choices strong {display:block;font-size:14px;margin:4px 10px 12px;}
+.report-choices svg {width:18px;height:18px;flex:none;}
+.report-choices .ex-item {margin-top:5px;border-color:var(--line);}
+.report-mask [hidden] {display:none!important;}
+.report-mask .mhead,.report-actions {flex:none;}
+.report-mask .mhead [data-close] {min-width:44px;}
+.report-mask .mhead [data-switch] {color:#19574f;background:#e5f4ed;}
+.report-view:empty {display:none;}
+.report-option {display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer;font-size:14px;font-weight:600;}
+.report-option input {width:21px;height:21px;accent-color:#236b62;margin:0;}
+.report-actions .btn:disabled {opacity:.55;}
+.report-actions [data-retry] {color:#873d2d;}
+.report-actions div:last-child {flex-wrap:wrap;}
+.report-actions div:last-child .btn {min-width:96px;}
+@media(max-width:390px) { .report-actions div:last-child [data-retry] {flex-basis:100%;} }
 .ex-opts { display: flex; flex-direction: column; gap: 6px; }
 
 /* 主页卡片上的删除按钮 */
@@ -1470,9 +1488,10 @@ body:has(.simple-dock) .site-credit { display: none; }
 .report-link small {display:block;font-weight:400;font-size:12px;color:#d6e9e5;margin-top:4px;}
 .report-link b {display:flex;align-items:center;font-size:13px;white-space:nowrap;}
 .report-link svg {width:17px;height:17px;}
-.report-mask .modal {display:flex;flex-direction:column;overflow:hidden;}
+.report-mask .modal {display:flex;flex-direction:column;overflow:auto;}
+@media(max-height:500px){.report-mask .modal {display:block;overflow:auto;}.report-view {max-height:45vh;}}
 .report-view {overflow:auto;overscroll-behavior:contain;min-height:70px;padding:0 16px;}
-.report-view img {display:block;width:100%;border-radius:9px;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;}
+.report-view img, .report-view canvas {display:block;width:100%;border-radius:9px;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default;}
 .report-actions {padding:10px 16px 16px;}
 .report-actions div {display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px;}
 .report-actions .btn {flex:1;min-height:44px;}
@@ -1585,13 +1604,19 @@ body:has(.simple-dock) .site-credit { display: none; }
 }
 
 .site-credit { flex-wrap: wrap; }
-.release-mask .modal { width: min(420px,100%); padding: 22px; border-radius: 21px; }
+.release-mask .modal { width: min(448px,100%); padding: 20px; border-radius: 21px; display:flex; flex-direction:column; }
+.release-body { overflow:auto; overscroll-behavior:contain; min-height:72px; }
+.release-body h3 { font-size:14px; margin:18px 0 6px; }
+.release-body .release-new { background:#e6f3ed; padding:13px; border:0; border-radius:14px; }
+.release-new p + p { margin-top:8px; }
+.release-mask .modal > :not(.release-body) { flex-shrink:0; }
+@media(max-height:420px){ .release-mask .modal {display:block;} }
 .release-tag { color: #236B62; font-weight: 650; font-size: 12px; }
 .release-mask h2 { font-size: 22px; margin: 4px 0 14px; }
 .release-item { padding: 12px 0; border-top: 1px solid var(--line-soft); }
 .release-item b { color: #19574F; font-size: 14px; }
 .release-item p { color: var(--ink-2); margin: 4px 0 0; font-size: 13px; line-height: 1.55; }
-.release-mask .btn { width: 100%; height: 42px; margin-top: 6px; }
+.release-mask .btn { width: 100%; min-height: 46px; margin-top: 12px; }
 .release-mask .btn:hover { color: #fff; }
 html:not([lang^="zh"]) .simple-toolbar { flex-wrap: wrap; }
 html:not([lang^="zh"]) .dock-controls .btn { font-size: 12px; white-space: normal; line-height: 1.2; }
