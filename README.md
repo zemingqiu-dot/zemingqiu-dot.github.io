@@ -1,6 +1,6 @@
 # Coffee Freedom · 咖啡杯测
 
-[**打开杯测网页版**](https://zemingqiu-dot.github.io/)　·　[**下载安卓 APK**](https://github.com/zemingqiu-dot/zemingqiu-dot.github.io/releases/latest)　·　[历次更新](https://github.com/zemingqiu-dot/zemingqiu-dot.github.io/releases)
+[**打开杯测网页版**](https://coffeefreedom.github.io/)　·　[**下载安卓安装包**](https://github.com/zemingqiu-dot/zemingqiu-dot.github.io/releases/download/android-v1.7.1/Coffee-Freedom-1.7.1.apk)　·　[历次更新](https://github.com/zemingqiu-dot/zemingqiu-dot.github.io/releases)
 
 Hi，我是 Benson，在深圳经营一家叫 Coffee Freedom 的咖啡店。
 
@@ -32,7 +32,7 @@ PWA 是「渐进式网页应用」。简单说，它是一个可以放到手机�
 
 ### Android
 
-可以直接用网页版，也可以在 [GitHub Releases](https://github.com/zemingqiu-dot/zemingqiu-dot.github.io/releases/latest) 的 **Assets** 中下载后缀为 `.apk` 的安装包。离线版不会自动更新，以后请回到同一页面下载新版并覆盖安装。
+用手机浏览器打开网页版，首次阅读免责声明后点「下载安卓安装包」。也可以点页脚「安卓下载」或[直接下载 APK](https://github.com/zemingqiu-dot/zemingqiu-dot.github.io/releases/download/android-v1.7.1/Coffee-Freedom-1.7.1.apk)。下载后打开文件，按提示安装。安卓安装包不会自动更新，后续请到[最新版本](https://github.com/zemingqiu-dot/zemingqiu-dot.github.io/releases/latest)下载并覆盖安装。
 
 ## 杯测桌上的小巧思
 
